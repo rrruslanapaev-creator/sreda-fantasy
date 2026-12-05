@@ -450,7 +450,7 @@ function playerPointsHtml(){
  const players=sortPlayerStats(data?.seasonPlayers||[],pointsSortKey,pointsSortDirection);
  const count=ownershipManagerCount();
  return '<section class="panel"><h2>Очки футболистов</h2>'+
-  '<p class="subtle">Всего очков — сумма за опубликованные туры сезона. Среднее за тур — эта сумма, делённая на количество опубликованных туров, включая туры без участия футболиста. До первого опубликованного тура среднее не рассчитывается.</p>'+
+  '<p class="subtle">Всего очков — сумма за опубликованные туры сезона. Среднее за тур — эта сумма, делённая на количество опубликованных туров, в которых футболист участвовал. Пропущенные туры не учитываются, а туры с нулём очков учитываются при участии. Если футболист не участвовал ни в одном опубликованном туре, среднее не рассчитывается.</p>'+
   '<p class="muted">Владение — доля менеджеров с полным сохранённым составом на текущий тур. В расчёте участвуют '+count+' менеджеров; аккаунты без команды не учитываются.</p>'+
   '<input id="player-points-search" class="search" type="search" placeholder="Найти футболиста" aria-label="Поиск футболиста" value="'+esc(pointsSearch)+'">'+
   '<div class="table-scroll"><table class="league player-points-table"><thead>'+

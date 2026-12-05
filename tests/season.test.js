@@ -106,21 +106,22 @@ test('Historical scored roster uses the scoring rule of its own round',()=>{
  assert.equal(upcoming.find(e=>e.player_id===7).points,0);
 });
 
-test('Average points per tour counts only published rounds and includes absences as zero',()=>{
+test('Average points per tour counts only attended published rounds and excludes absences',()=>{
  const p=[{id:1,name:'Attack',position:'Полевой'},
-   {id:2,name:'Keeper',position:'Вратарь'}];
+   {id:2,name:'Keeper',position:'Вратарь'}, {id:3,name:'Absent',position:'Полевой'}];
  const s=[
   {round_id:1,player_id:1,attended:true,goals:1}, // round 1: 6
   {round_id:2,player_id:1,attended:false}, // round 2: 0
   {round_id:3,player_id:1,attended:true,goals:3}, // unpublished: ignored
-  {round_id:1,player_id:2,attended:true,clean_sheets:1} // 4 points over 2 tours
+  {round_id:1,player_id:2,attended:true,clean_sheets:1} // 4 points over 1 attended tour
  ];
  const result=buildSeason(p,s,[1,2,2],[],3,new Map([['1',1],['2',2],['3',3]]));
  const byId=new Map(result.map(x=>[x.player_id,x]));
  assert.equal(byId.get(1).season_points,6);
- assert.equal(byId.get(1).average_points_per_round,3);
+ assert.equal(byId.get(1).average_points_per_round,6);
  assert.equal(byId.get(2).season_points,4);
- assert.equal(byId.get(2).average_points_per_round,2);
+ assert.equal(byId.get(2).average_points_per_round,4);
+ assert.equal(byId.get(3).average_points_per_round,null);
 });
 test('Average has one decimal and no published tours gives no average',()=>{
  const p=[{id:1,name:'A',position:'Полевой'}];
@@ -131,7 +132,7 @@ test('Average has one decimal and no published tours gives no average',()=>{
  ];
  const three=buildSeason(p,s,[1,2,3],[],1);
  assert.equal(three[0].season_points,7);
- assert.equal(three[0].average_points_per_round,2.3);
+ assert.equal(three[0].average_points_per_round,3.5);
  const zero=buildSeason(p,s,[],[],1);
  assert.equal(zero[0].season_points,0);
  assert.equal(zero[0].average_points_per_round,null);
